@@ -1,18 +1,27 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import { TerminalWindow } from "@/components/TerminalWindow";
-import { FileReadout } from "@/components/FileReadout";
+import { StarshipPrompt } from "@/components/StarshipPrompt";
+import { BatReadout } from "@/components/BatReadout";
 
 const source = readFileSync(join(process.cwd(), "content/.zshrc"), "utf8");
 
 export default function ZshrcPage() {
   return (
-    <TerminalWindow title="zsh — cat .zshrc" pid={1042}>
-      <FileReadout filename=".zshrc">
-        <pre className="whitespace-pre-wrap font-terminal-code text-terminal-code text-on-surface">
-          {source}
-        </pre>
-      </FileReadout>
+    <TerminalWindow title="zsh — bat .zshrc">
+      <div className="space-y-4">
+        <StarshipPrompt cmd="bat .zshrc" />
+        <BatReadout path="~/.zshrc" content={source} />
+        <StarshipPrompt
+          cmd={
+            <Link href="/" className="text-primary-fixed-dim underline-offset-4 hover:underline">
+              cd ~
+            </Link>
+          }
+          cursor
+        />
+      </div>
     </TerminalWindow>
   );
 }

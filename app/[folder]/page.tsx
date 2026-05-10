@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { TerminalWindow } from "@/components/TerminalWindow";
 import Link from "next/link";
+import { TerminalWindow } from "@/components/TerminalWindow";
+import { StarshipPrompt } from "@/components/StarshipPrompt";
 import { FOLDER_SLUGS } from "@/content/listing";
 
 export function generateStaticParams() {
@@ -18,22 +19,20 @@ export default async function FolderStub({
   }
 
   return (
-    <TerminalWindow title={`zsh — ls ${folder}/`} pid={1042}>
+    <TerminalWindow title={`zsh — ls ${folder}/`}>
       <div className="space-y-4">
-        <div>
-          <span className="text-secondary-fixed">root@sys_node</span>
-          :<span className="text-on-secondary-container">~</span>${" "}
-          <span className="text-on-surface">ls {folder}/</span>
+        <StarshipPrompt cmd={`ls ${folder}/`} />
+        <div className="text-error">
+          ls: {folder}/: directory not yet indexed
         </div>
-        <div className="text-error">ls: {folder}/: directory not yet indexed</div>
-        <div>
-          <span className="text-secondary-fixed">root@sys_node</span>
-          :<span className="text-on-secondary-container">~</span>${" "}
-          <Link href="/" className="text-primary-fixed-dim underline-offset-4 hover:underline">
-            [← back]
-          </Link>{" "}
-          <span className="cursor-block" />
-        </div>
+        <StarshipPrompt
+          cmd={
+            <Link href="/" className="text-primary-fixed-dim underline-offset-4 hover:underline">
+              cd ~
+            </Link>
+          }
+          cursor
+        />
       </div>
     </TerminalWindow>
   );
