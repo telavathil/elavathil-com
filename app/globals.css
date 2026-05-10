@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Neural Protocol — colors */
+  --color-surface: #0c1609;
+  --color-surface-dim: #0c1609;
+  --color-surface-bright: #313c2c;
+  --color-surface-container-lowest: #071105;
+  --color-surface-container-low: #141e10;
+  --color-surface-container: #182214;
+  --color-surface-container-high: #222d1e;
+  --color-surface-container-highest: #2d3828;
+  --color-on-surface: #d9e7d0;
+  --color-on-surface-variant: #b9ccaf;
+  --color-inverse-surface: #d9e7d0;
+  --color-inverse-on-surface: #283324;
+  --color-outline: #84967c;
+  --color-outline-variant: #3b4b35;
+  --color-surface-tint: #02e600;
+  --color-primary: #eaffde;
+  --color-on-primary: #013a00;
+  --color-primary-container: #00ff00;
+  --color-on-primary-container: #027100;
+  --color-inverse-primary: #026e00;
+  --color-secondary: #ffffff;
+  --color-on-secondary: #003737;
+  --color-secondary-container: #00fbfb;
+  --color-on-secondary-container: #007070;
+  --color-tertiary: #fff6f9;
+  --color-on-tertiary: #5b005b;
+  --color-tertiary-container: #ffcdf4;
+  --color-on-tertiary-container: #ac00ac;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #77ff61;
+  --color-primary-fixed-dim: #02e600;
+  --color-on-primary-fixed: #002200;
+  --color-on-primary-fixed-variant: #015300;
+  --color-secondary-fixed: #00fbfb;
+  --color-secondary-fixed-dim: #00dddd;
+  --color-on-secondary-fixed: #002020;
+  --color-on-secondary-fixed-variant: #004f4f;
+  --color-tertiary-fixed: #ffd7f5;
+  --color-tertiary-fixed-dim: #ffabf3;
+  --color-on-tertiary-fixed: #380038;
+  --color-on-tertiary-fixed-variant: #810081;
+  --color-background: #0c1609;
+  --color-on-background: #d9e7d0;
+  --color-surface-variant: #2d3828;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-gutter: 16px;
+  --spacing-terminal-padding: 20px;
+  --spacing-container-max: 1440px;
+
+  /* Font families (set from layout via CSS variables) */
+  --font-terminal-code: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-label-caps: var(--font-space-mono), ui-monospace, monospace;
+  --font-display-lg: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-headline-md: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-watermark: var(--font-space-grotesk), system-ui, sans-serif;
+
+  /* Type scale */
+  --text-terminal-code: 14px;
+  --text-terminal-code--line-height: 1.6;
+  --text-terminal-code--font-weight: 400;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 1;
+  --text-label-caps--letter-spacing: 0.2em;
+  --text-label-caps--font-weight: 700;
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 1.2;
+  --text-headline-md--font-weight: 600;
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.05em;
+  --text-display-lg--font-weight: 700;
+  --text-watermark: 120px;
+  --text-watermark--line-height: 1;
+  --text-watermark--font-weight: 900;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Effects */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+.crt-bloom {
+  filter: blur(0.45px) brightness(1.1) contrast(1.1);
+}
+.terminal-glow {
+  text-shadow: 0 0 8px rgba(2, 230, 0, 0.6);
+}
+.glass-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(12, 22, 9, 0.85);
+}
+.neon-border-pulse {
+  box-shadow: 0 0 15px rgba(2, 230, 0, 0.15);
+}
+.cursor-block {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background-color: #02e600;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+@keyframes glitch {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-2px,  2px); }
+  40%  { transform: translate(-2px, -2px); }
+  60%  { transform: translate( 2px,  2px); }
+  80%  { transform: translate( 2px, -2px); }
+  100% { transform: translate(0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  overflow: hidden;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050505;
 }
