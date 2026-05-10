@@ -12,6 +12,8 @@ node_modules/
 
 # testing
 /coverage
+.browser-sessions/
+.claude/
 
 # next.js
 /.next/
