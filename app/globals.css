@@ -2,8 +2,9 @@
 
 @theme {
   /* Neural Protocol — colors */
+  --color-void: #050505;
   --color-surface: #0c1609;
-  --color-surface-dim: #0c1609;
+  --color-surface-dim: #0c1609; /* intentional: matches surface per Neural Protocol */
   --color-surface-bright: #313c2c;
   --color-surface-container-lowest: #071105;
   --color-surface-container-low: #141e10;
@@ -132,8 +133,8 @@
 
 html, body {
   height: 100%;
-  overflow: hidden;
+  overflow: hidden; /* deliberate: single-viewport terminal feel */
 }
 body {
-  background-color: #050505;
+  background-color: var(--color-void);
 }
