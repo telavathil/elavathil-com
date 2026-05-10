@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the visual layer of a 90s-cyberpunk CLI portfolio as a Next.js 15 app deployable to Vercel — four screens (`~/`, `README.md`, `about_me.txt`, `.zshrc`) plus stub folder routes — matching the Stitch Neural Protocol design system.
+**Goal:** Build the visual layer of a 90s-cyberpunk CLI portfolio as a Next.js 16 app deployable to Vercel — four screens (`~/`, `README.md`, `about_me.txt`, `.zshrc`) plus stub folder routes — matching the Stitch Neural Protocol design system.
 
-**Architecture:** Next.js 15 App Router with TypeScript. Tailwind v4 with Neural Protocol tokens declared in CSS via `@theme`. All page components are server components; presentational components take pure data as props so phase 2 (CLI parser) can reuse them as command-output renderers without rewriting.
+**Architecture:** Next.js 16 App Router with TypeScript. Tailwind v4 with Neural Protocol tokens declared in CSS via `@theme`. All page components are server components; presentational components take pure data as props so phase 2 (CLI parser) can reuse them as command-output renderers without rewriting.
 
-**Tech Stack:** Next.js 15, TypeScript (strict), Tailwind CSS v4, `next/font` (Space Grotesk, JetBrains Mono, Space Mono), `react-markdown` for markdown content, pnpm.
+**Tech Stack:** Next.js 16, TypeScript (strict), Tailwind CSS v4, `next/font` (Space Grotesk, JetBrains Mono, Space Mono), `react-markdown` for markdown content, pnpm.
 
 **Spec:** `docs/superpowers/specs/2026-05-09-nextjs-cli-portfolio-design.md`
 
@@ -185,7 +185,7 @@ Expected: both exit 0. `pnpm build` prints `Route /` and finishes with "Compiled
 
 ```bash
 git add -A
-git commit -m "feat: scaffold Next.js 15 app with Tailwind v4 and TypeScript"
+git commit -m "feat: scaffold Next.js 16 app with Tailwind v4 and TypeScript"
 ```
 
 ---
@@ -925,7 +925,7 @@ by typing `ls`, `cat`, `cd`, and `clear` instead of clicking links.
 
 ## Tech
 
-Built with Next.js 15, Tailwind v4, and a love of monospaced fonts.
+Built with Next.js 16, Tailwind v4, and a love of monospaced fonts.
 The Snow Crash background is generated; the design system is called
 **Neural Protocol**. See `/zshrc` for the exact aliases I use.
 

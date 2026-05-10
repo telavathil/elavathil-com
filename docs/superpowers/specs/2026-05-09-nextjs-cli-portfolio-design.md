@@ -10,7 +10,7 @@ Build the visual layer of a 90s-cyberpunk CLI-styled personal portfolio at `elav
 
 ## 2. Stack
 
-- **Next.js 15**, App Router, TypeScript (strict)
+- **Next.js 16**, App Router, TypeScript (strict)
 - **Tailwind CSS v4** with Neural Protocol design tokens lifted into the config
 - **Fonts** via `next/font/google`: Space Grotesk, JetBrains Mono, Space Mono
 - **Markdown** for prose content; rendered with a minimal renderer (`react-markdown` or equivalent)
