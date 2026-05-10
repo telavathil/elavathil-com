@@ -1,0 +1,21 @@
+[ABOUT_ME.TXT]
+
+  Tobin Elavathil
+  ──────────────
+  Engineer. Builder of small, sharp things.
+
+  Currently:
+    > Working on side projects in the cracks of the day.
+    > Documenting the build in plain text. (See: /readme)
+
+  Background:
+    > [PLACEHOLDER] Replace this paragraph with the real bio.
+    > Two or three sentences about role, focus areas, and a
+    > taste of what you care about technically.
+
+  Reach me:
+    > tobin.elavathil@gmail.com
+    > github.com/<handle>
+    > linkedin.com/in/<handle>
+
+[END_OF_FILE]
