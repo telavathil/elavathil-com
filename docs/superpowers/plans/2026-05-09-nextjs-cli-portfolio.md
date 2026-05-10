@@ -14,6 +14,16 @@
 - Run all commands from repo root `/Users/tobinelavathil/dev/elavathil-com`.
 - `pnpm` must be installed (`brew install pnpm` if missing).
 
+**Tool versions:**
+- Node and pnpm are pinned via `.tool-versions` (asdf format) and `packageManager` in `package.json`. Required: Node `22.22.2`, pnpm `11.0.9`.
+- **PATH workaround for this session only:** the launching shell baked an older Node (22.6.0) into `PATH` ahead of the asdf shim, so `.tool-versions` doesn't take effect for inherited shells. Until you start a fresh terminal, prefix every `node`, `pnpm`, `npx`, or `pnpm dlx` invocation with:
+
+  ```bash
+  PATH="$HOME/.asdf/installs/nodejs/22.22.2/bin:$PATH" <command>
+  ```
+
+  Verify with: `PATH="$HOME/.asdf/installs/nodejs/22.22.2/bin:$PATH" node --version` → `v22.22.2`.
+
 **Branch & deployment strategy:**
 All work in this plan happens on a feature branch (`feat/nextjs-rebuild`). `main` continues to hold only `index.html`, so Vercel keeps serving the existing static site at www.elavathil.com unchanged. Pushing the feature branch may trigger a Vercel preview deploy at a separate URL (e.g., `elavathil-com-git-feat-nextjs-rebuild-<team>.vercel.app`) — this is expected and does **not** affect the apex domain. Cutover to production happens later by merging the branch into `main` (out of scope for this plan; explicit user approval required).
 
@@ -144,24 +154,34 @@ yarn-error.log*
 next-env.d.ts
 ```
 
-- [ ] **Step 5: Install dependencies**
+- [ ] **Step 5: Pin pnpm via Corepack in `package.json`**
+
+Open `package.json` (just created by the scaffold) and add a top-level `packageManager` field:
+
+```json
+"packageManager": "pnpm@11.0.9"
+```
+
+Place it next to `"name"`/`"version"` near the top of the object. This locks the pnpm version Corepack will use; combined with `.tool-versions` (already at the repo root with `nodejs 22.22.2`), the toolchain is fully reproducible.
+
+- [ ] **Step 6: Install dependencies**
 
 ```bash
-pnpm install
+PATH="$HOME/.asdf/installs/nodejs/22.22.2/bin:$PATH" pnpm install
 ```
 
 Expected: completes without errors; `node_modules/` and `pnpm-lock.yaml` exist.
 
-- [ ] **Step 6: Verify scaffold builds and types**
+- [ ] **Step 7: Verify scaffold builds and types**
 
 ```bash
-pnpm tsc --noEmit
-pnpm build
+PATH="$HOME/.asdf/installs/nodejs/22.22.2/bin:$PATH" pnpm tsc --noEmit
+PATH="$HOME/.asdf/installs/nodejs/22.22.2/bin:$PATH" pnpm build
 ```
 
 Expected: both exit 0. `pnpm build` prints `Route /` and finishes with "Compiled successfully".
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
 git add -A
