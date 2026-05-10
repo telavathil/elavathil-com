@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { BackgroundLayer } from "@/components/BackgroundLayer";
+import { Scanlines } from "@/components/Scanlines";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -31,6 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${spaceMono.variable} bg-background text-on-surface font-terminal-code text-terminal-code`}
       >
+        <BackgroundLayer />
+        <Scanlines />
         {children}
       </body>
     </html>
