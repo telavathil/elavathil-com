@@ -3,3 +3,7 @@ node_modules/
 .vercel/
 .env
 .env.local
+
+# Design reference assets — kept locally only.
+# Source zip archived at ~/Documents/elavathil-com-design-source.zip.
+design/

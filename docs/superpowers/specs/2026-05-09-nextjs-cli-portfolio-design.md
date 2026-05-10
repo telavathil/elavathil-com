@@ -48,7 +48,7 @@ elavathil-com/
 │       ├── streetscape-desktop.png   # 16:9
 │       ├── streetscape-mobile.png    # 9:16
 │       └── streetscape-tablet.png    # 4:3
-├── design/                 # reference (not shipped)
+├── design/                 # local reference only — gitignored; source zip archived at ~/Documents/elavathil-com-design-source.zip
 ├── docs/superpowers/specs/ # this spec lives here
 ├── tailwind.config.ts
 ├── next.config.ts
